@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rom-cli - Download ROMs, ISOs and Switch Games on Windows</title>
+<meta name="description" content="rom-cli is a terminal CLI to search and download ROMs, ISOs and Switch games. It offers an interactive Textual UI, a cross-platform catalog, and resumable downloads. Follow this guide to download and run rom-cli on Windows.">
+<meta name="keywords" content="rom-cli, rom cli, roms downloader, iso downloader, switch games, retro gaming, game downloader, textual ui, python cli, windows rom downloader">
+<meta name="author" content="rom-cli">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1f2937">
+<meta property="og:title" content="rom-cli - Download ROMs, ISOs and Switch Games on Windows">
+<meta property="og:description" content="A simple guide for Windows users to download and run rom-cli, the terminal CLI for searching and downloading ROMs, ISOs and Switch games.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/wilson0523/rom-cli">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1f2937;
+    --muted: #4b5563;
+    --line: #dbe3ee;
+    --card: #ffffff;
+    --soft: #f4f7fb;
+    --accent: #174ea6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, #eef4ff 0%, #f8fafc 320px, #f8fafc 100%);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  .page {
+    width: min(100% - 32px, 980px);
+    margin: 0 auto;
+    padding: 32px 0 64px;
+  }
+  .hero {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: clamp(24px, 5vw, 48px);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.10);
+    margin-bottom: 28px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: #0f172a;
+  }
+  h2 {
+    margin: 44px 0 14px;
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+  h3 {
+    margin: 26px 0 8px;
+    font-size: 1.14rem;
+    color: #111827;
+  }
+  p { margin: 0 0 16px; color: var(--muted); }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .lead {
+    font-size: 1.12rem;
+    color: #374151;
+    max-width: 760px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 26px;
+  }
+  .primary-button {
+    display: inline-block;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: 800;
+    font-size: 1.08rem;
+    padding: 16px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff7a18 0%, #af002d 48%, #319197 100%);
+    box-shadow: 0 14px 28px rgba(175, 0, 45, 0.24);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .primary-button:hover,
+  .primary-button:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px rgba(175, 0, 45, 0.30);
+  }
+  .badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid #c7d7ee;
+    border-radius: 999px;
+    background: #eef5ff;
+    color: #174ea6;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: clamp(20px, 4vw, 32px);
+    box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+    margin: 18px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 18px 0 8px;
+  }
+  .feature {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+  }
+  .feature h3 { margin-top: 0; }
+  .feature p { margin-bottom: 0; }
+  .note-box {
+    background: #fff8ed;
+    border: 1px solid #f3d19b;
+    border-left: 6px solid #f59e0b;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+  .download-box {
+    background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+    border: 1px solid #cdddf5;
+    border-radius: 22px;
+    padding: clamp(22px, 4vw, 36px);
+    box-shadow: 0 16px 38px rgba(23, 78, 166, 0.10);
+    margin: 20px 0;
+  }
+  .download-box .primary-button {
+    margin-top: 8px;
+    background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
+    box-shadow: 0 14px 28px rgba(37, 99, 235, 0.26);
+  }
+  .download-box .primary-button:hover,
+  .download-box .primary-button:focus {
+    box-shadow: 0 18px 34px rgba(37, 99, 235, 0.32);
+  }
+  ol, ul { margin: 10px 0 18px; padding-left: 24px; color: var(--muted); }
+  li { margin: 8px 0; }
+  .faq {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .faq-item h3 { margin: 0 0 6px; }
+  .faq-item p { margin: 0; }
+  .small { font-size: 0.94rem; }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .page { width: min(100% - 20px, 980px); padding-top: 18px; }
+    .hero { border-radius: 18px; }
+    .primary-button { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <h1>🎮 rom-cli - Search and Download Games Easily</h1>
+    <p class="lead">rom-cli is a simple terminal app for Windows that helps you search for and download ROMs, ISOs and Switch games. It uses a clear interactive text screen, a cross-platform catalog, and resumable downloads so you can pick up where you left off.</p>
+    <div class="hero-actions">
+      <a class="primary-button" href="https://github.com/wilson0523/rom-cli/releases" style="display:inline-block;color:#fff;text-decoration:none;font-weight:800;padding:16px 26px;border-radius:999px;background:linear-gradient(135deg,#ff7a18 0%,#af002d 48%,#319197 100%);box-shadow:0 14px 28px rgba(175,0,45,0.24);">⬇️ Download rom-cli for Windows</a>
+      <span class="badge">Windows Guide</span>
+    </div>
+    <p class="small">Visit this link to download the application.</p>
+  </section>
+
+  <h2>What Is rom-cli?</h2>
+  <p>rom-cli is a game downloader made for people who want a fast, organized way to find and save game files. Instead of opening many browser tabs or sorting through messy folders, you use one app with a searchable catalog. The app runs in a text-based window, but it is designed to be easy to follow. You do not need programming knowledge to use this guide.</p>
+  <p>The main idea is simple: open rom-cli, search for a title, choose the game you want, and start the download. The app supports ROMs, ISOs and Switch games. It also supports resumable downloads, which means a download can continue from where it stopped if your connection drops or you need to pause.</p>
+
+  <h2>🎯 What You Can Do</h2>
+  <div class="grid">
+    <div class="feature">
+      <h3>🔎 Search a Game Catalog</h3>
+      <p>Look for games by name and browse a catalog built for retro gaming and modern console files. The catalog is designed to bring many systems into one place.</p>
+    </div>
+    <div class="feature">
+      <h3>📥 Download ROMs and ISOs</h3>
+      <p>Choose a game and download the file you need. ROMs and ISOs are handled from the same app, so you do not need a separate tool for each file type.</p>
+    </div>
+    <div class="feature">
+      <h3>🎮 Find Switch Games</h3>
+      <p>Use the same search screen to look for Switch games in the catalog. The app is built for game download tasks across different systems.</p>
+    </div>
+    <div class="feature">
+      <h3>⏸️ Resume Downloads</h3>
+      <p>If a download stops, rom-cli can continue from where it left off. This saves time and helps with large game files.</p>
+    </div>
+    <div class="feature">
+      <h3>🧭 Interactive Textual UI</h3>
+      <p>The app uses an interactive text interface. Menus and screens guide you through search, selection, and download without needing a complex setup.</p>
+    </div>
+    <div class="feature">
+      <h3>💻 Cross-Platform Catalog</h3>
+      <p>The catalog is built to cover multiple systems. This makes rom-cli useful for retro gaming collections and other game downloads.</p>
+    </div>
+  </div>
+
+  <h2>🧭 Before You Start</h2>
+  <p>This guide is written for Windows users. You need a Windows computer, an internet connection, and enough free disk space for the game files you plan to download. Game files can be large, so it helps to keep extra space available.</p>
+  <p>You also need a place to save your downloads. The Downloads folder is a good choice because it is easy to find later. You do not need to install Python, edit settings, or use command-line knowledge to follow this page. rom-cli is the app name used throughout this guide, and the official download page is linked below.</p>
+
+  <h2>⬇️ Download and Setup</h2>
+  <div class="download-box">
+    <p><strong>Visit this link to download the application.</strong></p>
+    <a class="primary-button" href="https://github.com/wilson0523/rom-cli/releases">Open the rom-cli download page</a>
+    <p class="small">This opens the official releases page for rom-cli. Use that page to get the Windows download.</p>
+  </div>
+  <p>The download link is the only source you need. Keep the page open until your download begins. Once the file is on your computer, continue to the first launch section below.</p>
+
+  <h2>🖥️ First Launch on Windows</h2>
+  <p>After the download is complete, open rom-cli. The app opens in a text-based window. You will see the main screen with options for searching the catalog and managing downloads.</p>
+  <p>Take a moment to look at the screen before typing. The app uses clear labels, and you can move through the main options one step at a time. If the window looks different from a normal Windows app, that is expected: rom-cli is a terminal CLI, which means it uses a text window instead of a graphical window with buttons and pictures.</p>
+  <p>If you close the app by mistake, open rom-cli again from the same place where you launched it. Your completed downloads stay in the folder you selected during the download step. Resumable downloads also help you avoid starting over when a connection is interrupted.</p>
+
+  <h2>🔎 How to Use rom-cli</h2>
+  <ol>
+    <li><strong>Open rom-cli.</strong> Start the app on your Windows computer.</li>
+    <li><strong>Use the search option.</strong> Type the name of a game, console, or file type you want to find. The app searches the catalog for matching results.</li>
+    <li><strong>Review the results.</strong> The screen shows the available matches. Look for the title that fits what you need.</li>
+    <li><strong>Choose a game.</strong> Select the result you want to download. The app shows the download option for that file.</li>
+    <li><strong>Start the download.</strong> Confirm the download and let rom-cli save the file. For large files, keep the app open until the download finishes.</li>
+    <li><strong>Find your file later.</strong> Open the folder where rom-cli saved the download. You can move the file to a game folder or external drive if you prefer.</li>
+  </ol>
+  <p>The search screen is the center of the app. You can return to it after a download to look for another title. If you download several games, keep them in separate folders by console or game type so they are easy to manage.</p>
+
+  <h2>⚡ Tips for Better Downloads</h2>
+  <div class="card">
+    <p><strong>Keep your connection steady.</strong> A stable internet connection helps large downloads finish without pauses. If your connection drops, rom-cli can support resumable downloads, so you can continue instead of starting over.</p>
+    <p><strong>Watch your free space.</strong> ROMs, ISOs and Switch games can take up a lot of room. Check that your drive has enough free space before starting a large download.</p>
+    <p><strong>Use clear folder names.</strong> Save your files in folders named by console or game type. This makes it easier to find a title later and keeps your collection organized.</p>
+    <p><strong>Search with simple terms.</strong> If a full game name does not return the result you expect, try a shorter part of the name. A simple search is often the fastest way to find a match in the catalog.</p>
+    <p><strong>Let downloads finish.</strong> Closing the app in the middle of a download can interrupt the transfer. If you need to stop, use the app’s available pause or resume option when it appears, then continue when you are ready.</p>
+  </div>
+
+  <h2>❓ Common Questions</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <h3>Do I need programming knowledge?</h3>
+      <p>No. rom-cli is a terminal CLI, but this guide is written for everyday Windows users. You only need to open the app, search for a game, and choose a download.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where do I download rom-cli?</h3>
+      <p>Visit the download link on this page. It opens the official releases page where the application is available.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I download ROMs, ISOs and Switch games?</h3>
+      <p>Yes. rom-cli is built to search and download ROMs, ISOs and Switch games from its catalog.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What happens if my download stops?</h3>
+      <p>rom-cli supports resumable downloads. When the connection is back, continue the download instead of starting from the beginning.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is rom-cli only for Windows?</h3>
+      <p>rom-cli is cross-platform, but this page focuses on Windows because that is the main setup guide for new users.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I find my downloaded game file?</h3>
+      <p>Open the folder where you saved the download. If you used the default location, check your Downloads folder first.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>
