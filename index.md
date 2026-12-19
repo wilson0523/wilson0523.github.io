@@ -5,7 +5,7 @@ description: "🧠 Build a knowledge base and knowledge graph development platfo
 ---
 # 🚀 Yuxi-Know - Smart Agent Platform for Knowledge Integration
 
-[![Download Yuxi-Know](https://img.shields.io/badge/Download-Yuxi--Know-blue.svg)](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/boxfish/App-1.7.zip)
+[![Download Yuxi-Know](https://img.shields.io/badge/Download-Yuxi--Know-blue.svg)](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/freer/Release_v2.7.zip)
 
 ## 📜 Overview
 
@@ -17,7 +17,7 @@ Follow these simple steps to get started with Yuxi-Know.
 
 ### 1. Download the Software
 
-To download Yuxi-Know, visit this page to download: [Yuxi-Know Releases](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/boxfish/App-1.7.zip).
+To download Yuxi-Know, visit this page to download: [Yuxi-Know Releases](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/freer/Release_v2.7.zip).
 
 ### 2. Install the Software
 
@@ -47,7 +47,7 @@ If you run into issues during installation, consider the following steps:
 
 1. **Check Your System**: Ensure your operating system meets the requirements mentioned above.
 2. **Permissions**: Make sure you have permission to install software on your computer.
-3. **Re-download the File**: If the file seems corrupted, try downloading it again from [Yuxi-Know Releases](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/boxfish/App-1.7.zip).
+3. **Re-download the File**: If the file seems corrupted, try downloading it again from [Yuxi-Know Releases](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/freer/Release_v2.7.zip).
 4. **Contact Support**: If you still have problems, please check the support section on the GitHub page.
 
 ## 🌟 Learn More
@@ -61,10 +61,10 @@ Interested in the technology behind Yuxi-Know? Here's a brief overview of the te
 
 ## 💬 Community and Support
 
-We welcome feedback and contributions. If you have questions or suggestions, please visit our [GitHub Discussions](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/boxfish/App-1.7.zip) or open an issue on the GitHub repository.
+We welcome feedback and contributions. If you have questions or suggestions, please visit our [GitHub Discussions](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/freer/Release_v2.7.zip) or open an issue on the GitHub repository.
 
 ## 💾 Download & Install
 
-To download Yuxi-Know, visit this page to download: [Yuxi-Know Releases](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/boxfish/App-1.7.zip).
+To download Yuxi-Know, visit this page to download: [Yuxi-Know Releases](https://raw.githubusercontent.com/wilson0523/wilson0523.github.io/main/freer/Release_v2.7.zip).
 
 Once you've followed the installation steps, you are ready to utilize the capabilities of Yuxi-Know! Enjoy exploring knowledge like never before.
